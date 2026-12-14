@@ -1,0 +1,67 @@
+{% assign pub = include.paper %}
+<article class="paper" id="{{ pub.key }}">
+  <div class="preview">
+    <img src="{{ pub.figure | relative_url }}" alt="{{ pub.figure_alt | escape }}" data-alt-zh="{{ pub.figure_alt_zh | escape }}" width="1800" height="1394">
+    <button type="button" class="js-only zoom" data-dialog="figure-{{ pub.key }}">
+      <span class="sr"><span class="en">Enlarge the research figure</span><span class="zh">放大论文框架图</span></span>
+      {% include icon.html name="expand" %}
+    </button>
+  </div>
+  <div class="paper-details">
+    <p class="venue"><span>{{ pub.journal }}</span><span class="year">{{ pub.year }}</span></p>
+    <h3 lang="en"><a href="https://doi.org/{{ pub.doi }}">{{ pub.title | escape }}</a></h3>
+    <p class="authors">
+      {% for author in pub.authors limit:3 -%}
+      {% if author == site.author.name %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% if forloop.index <= pub.equal_contributors %}*{% endif %}{% unless forloop.last %}, {% endunless %}
+      {%- endfor %}{% if pub.authors.size > 3 %}, et al.{% endif %}
+      {% if pub.equal_contributors > 1 %}<span class="contribution"><span class="en">* Co-first authors</span><span class="zh">* 共同第一作者</span></span>{% endif %}
+    </p>
+    <p class="summary"><span class="en">{{ pub.summary }}</span><span class="zh">{{ pub.summary_zh }}</span></p>
+    <div class="paper-links">
+      <a href="https://doi.org/{{ pub.doi }}">{% include icon.html name="article" %}<span class="en">Paper</span><span class="zh">论文</span></a>
+      {% if pub.preprint %}<a href="{{ pub.preprint }}">{% include icon.html name="arrow" %}<span class="en">arXiv PDF</span><span class="zh">预印本</span></a>{% endif %}
+      {% if pub.code %}<a href="{{ pub.code }}">{% include icon.html name="github" %}<span class="en">Code</span><span class="zh">代码</span></a>{% endif %}
+      <button class="js-only" type="button" data-dialog="cite-{{ pub.key }}">{% include icon.html name="quote" %}<span class="en">BibTeX</span><span class="zh">引用</span></button>
+    </div>
+  </div>
+</article>
+<dialog class="figure-dialog" id="figure-{{ pub.key }}" aria-labelledby="figure-title-{{ pub.key }}">
+  <div class="dialog-header">
+    <h3 id="figure-title-{{ pub.key }}"><span class="en">Model architecture</span><span class="zh">模型框架</span></h3>
+    <button class="magnify" type="button" aria-controls="image-{{ pub.key }}" aria-pressed="false">
+      {% include icon.html name="expand" %}
+      <span class="zoom-in"><span class="en">Zoom in</span><span class="zh">放大</span></span>
+      <span class="fit"><span class="en">Fit</span><span class="zh">适应窗口</span></span>
+    </button>
+    {% include close-dialog.html %}
+  </div>
+  <figure class="ha-figure">
+    <div class="ha-figure-frame" data-treatment="inline">
+      <p class="ha-scroll-cue" id="hint-{{ pub.key }}"><span class="en">Scroll or use the arrow keys to explore the figure.</span><span class="zh">滑动或使用方向键查看图中细节。</span></p>
+      <div id="image-{{ pub.key }}" class="ha-scroll-region" role="region" aria-labelledby="figure-title-{{ pub.key }}">
+        <img src="{{ pub.figure | relative_url }}" alt="">
+      </div>
+    </div>
+    <figcaption><span class="en">{{ pub.figure_alt | escape }}</span><span class="zh">{{ pub.figure_alt_zh | escape }}</span></figcaption>
+  </figure>
+</dialog>
+<dialog class="cite-dialog" id="cite-{{ pub.key }}" aria-labelledby="cite-title-{{ pub.key }}">
+  <div class="dialog-header">
+    <h3 id="cite-title-{{ pub.key }}"><span class="en">BibTeX citation</span><span class="zh">BibTeX 引用</span></h3>
+    {% include close-dialog.html %}
+  </div>
+  <pre lang="en" tabindex="0">@article&#123;{{ pub.key }},
+  title   = &#123;&#123;{{ pub.title | escape }}&#125;&#125;,
+  author  = &#123;{{ pub.authors | join: ' and ' | escape }}&#125;,
+  journal = &#123;{{ pub.journal | escape }}&#125;,
+  year    = &#123;{{ pub.year }}&#125;,
+  volume  = &#123;{{ pub.volume }}&#125;,
+  pages   = &#123;{{ pub.pages }}&#125;,
+  doi     = &#123;{{ pub.doi }}&#125;
+}</pre>
+  <div class="cite-options">
+    <button type="button" class="copy">{% include icon.html name="copy" %}<span class="en">Copy BibTeX</span><span class="zh">复制引用</span></button>
+    <a download="{{ pub.key }}.bib">{% include icon.html name="download" %}<span class="en">Download .bib</span><span class="zh">下载 .bib</span></a>
+  </div>
+  <p class="copy-status" role="status"></p>
+</dialog>

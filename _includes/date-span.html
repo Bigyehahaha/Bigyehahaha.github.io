@@ -1,0 +1,4 @@
+{%- assign start = include.item.from | append: "-01" -%}
+{%- assign stop = include.item.to | append: "-01" -%}
+<span class="en"><time datetime="{{ include.item.from }}">{{ start | date: "%b %Y" }}</time> – {% if include.item.to %}<time datetime="{{ include.item.to }}">{{ stop | date: "%b %Y" }}</time>{% else %}Present{% endif %}</span>
+<span class="zh" lang="zh-Hans">{{ start | date: "%Y.%m" }} – {% if include.item.to %}{{ stop | date: "%Y.%m" }}{% else %}至今{% endif %}</span>

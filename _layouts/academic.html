@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <meta name="description" content="{{ page.excerpt | escape }}">
+  <meta name="author" content="{{ site.author.name | escape }}">
+  <link rel="icon" href="{{ '/images/favicon-32x32.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+</head>
+<body class="ha-root">
+  {% include profile-icons.html %}
+  <a class="skip" href="#about-me"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+  <header class="mast">
+    <div class="ha-shell bar">
+      <a class="brand" href="#about-me">{% include icon.html name="lake" %}{{ site.author.name | escape }}</a>
+      <nav id="navigation" aria-label="Main">
+        {% for item in site.data.navigation.main %}
+        <a href="{{ item.url }}"{% if forloop.first %} aria-current="location"{% endif %}>
+          <span class="en">{{ item.title }}</span><span class="zh">{{ item.zh }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+      <button type="button" class="language js-only" id="language-switch">
+        {% include icon.html name="language" %}<span class="en" lang="zh-Hans">中文</span><span class="zh" lang="en">English</span>
+      </button>
+      <button type="button" class="menu-button js-only" aria-expanded="false" aria-controls="navigation">
+        {% include icon.html name="hamburger" %}{% include icon.html name="close" %}
+        <span class="sr"><span class="en">Menu</span><span class="zh">目录</span></span>
+      </button>
+    </div>
+  </header>
+  <main id="about-me" tabindex="-1">
+    <div class="intro">
+      <div class="ha-shell profile" itemscope itemtype="https://schema.org/Person">
+        <div class="identity">
+          <h1 itemprop="name">{{ site.author.name | escape }}</h1>
+          <p class="position" itemprop="jobTitle"><span class="en">Ph.D. Candidate in Computer Science and Technology</span><span class="zh">计算机科学与技术博士研究生</span></p>
+          <p class="affiliations">
+            <a href="https://www.westlake.edu.cn/"><span class="en">Westlake University</span><span class="zh">西湖大学</span></a>
+            <span class="amp">&amp;</span>
+            <a href="https://www.zju.edu.cn/"><span class="en">Zhejiang University</span><span class="zh">浙江大学</span></a>
+          </p>
+        </div>
+        <div class="portrait">
+          <img itemprop="image" src="{{ site.author.avatar | relative_url }}" width="192" height="192" alt="{{ site.author.name | escape }}">
+        </div>
+        <div class="biography" itemprop="description">{{ content }}</div>
+        <div class="contact">
+          <a itemprop="email" data-print-email="{{ site.author.email | escape }}" href="mailto:{{ site.author.email | escape }}">{% include icon.html name="mail" %}<span class="en">Email</span><span class="zh">邮箱</span></a>
+          <a itemprop="sameAs" href="{{ site.author.googlescholar | escape }}">{% include icon.html name="scholar" %}Google Scholar</a>
+          <a itemprop="sameAs" href="https://github.com/{{ site.author.github }}">{% include icon.html name="github" %}GitHub</a>
+          <span class="location">{% include icon.html name="pin" %}<span class="en">{{ site.author.location | escape }}</span><span class="zh">中国杭州</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ha-shell details">
+      <section id="-publications" aria-labelledby="publications-title">
+        <h2 id="publications-title"><span class="en">Selected Publications</span><span class="zh">代表论文</span></h2>
+        {% for paper in site.data.publications %}
+        {% include publication.html paper=paper %}
+        {% endfor %}
+      </section>
+
+      <section id="-news" aria-labelledby="news-title">
+        <h2 id="news-title"><span class="en">News</span><span class="zh">近期动态</span></h2>
+        <ol class="news">
+          {% for item in page.news %}
+          {% assign date = item.month | append: "-01" %}
+          <li><time datetime="{{ item.month }}"><span class="en">{{ date | date: "%b %Y" }}</span><span class="zh">{{ date | date: "%Y.%m" }}</span></time>
+            <p class="en">{{ item.en }}</p><p class="zh">{{ item.zh }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <div class="resume">
+        <section id="-educations" aria-labelledby="education-title">
+          <h2 id="education-title"><span class="en">Education</span><span class="zh">教育经历</span></h2>
+          <ol class="education">
+            {% for item in page.education %}
+            <li>
+              <p class="period">{% include date-span.html item=item %}</p>
+              <h3><span class="en">{{ item.degree }}</span><span class="zh">{{ item.degree_zh }}</span></h3>
+              <p><a href="{{ item.url }}"><span class="en">{{ item.school | escape }}</span><span class="zh">{{ item.school_zh }}</span></a><span class="place"><span class="en">{{ item.city }}, China</span><span class="zh">{{ item.city_zh }}</span></span></p>
+            </li>
+            {% endfor %}
+          </ol>
+        </section>
+        <div class="career">
+          <section id="-internships" aria-labelledby="experience-title">
+            <h2 id="experience-title"><span class="en">Experience</span><span class="zh">实习经历</span></h2>
+            {% for item in page.experience %}
+            <div class="job">
+              <p class="period">{% include date-span.html item=item %}</p>
+              <h3><span class="en">{{ item.position }}</span><span class="zh">{{ item.position_zh }}</span></h3>
+              <p>{{ item.company | escape }}<span class="place"><span class="en">{{ item.city }}, China</span><span class="zh">{{ item.city_zh }}</span></span></p>
+            </div>
+            {% endfor %}
+          </section>
+
+          <section id="-honors-and-awards" aria-labelledby="awards-title">
+            <h2 id="awards-title"><span class="en">Honors &amp; Awards</span><span class="zh">荣誉与奖励</span></h2>
+            <ol class="honors">
+              {% for award in page.honors %}
+              {% assign date = award.month | append: "-01" %}
+              <li>
+                <time class="period" datetime="{{ award.month }}"><span class="en">{{ date | date: "%b %Y" }}</span><span class="zh">{{ date | date: "%Y.%m" }}</span></time>
+                <p class="en">{{ award.en }}, UCAS</p><p class="zh">中国科学院大学{{ award.zh }}</p>
+              </li>
+              {% endfor %}
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="ha-shell">
+      <span>© {{ site.time | date: "%Y" }} {{ site.author.name | escape }}</span>
+      <a href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }}</a>
+      <a class="top" href="#about-me"><span class="en">Back to top</span><span class="zh">返回顶部</span>{% include icon.html name="top" %}</a>
+    </div>
+  </footer>
+</body>
+</html>

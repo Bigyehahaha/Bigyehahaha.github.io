@@ -1,59 +1,73 @@
 ---
 permalink: /
-title: ""
-excerpt: ""
-author_profile: true
-redirect_from: 
+layout: academic
+title: "Ye Zhang"
+seo_title: "Ye Zhang | Medical Image Analysis & Computer Vision"
+excerpt: "Ye Zhang is a Ph.D. candidate at Westlake University and Zhejiang University studying medical image analysis, computer vision, and multimodal foundation models."
+redirect_from:
   - /about/
   - /about.html
+
+# The first item in each list is shown first. Keep the month values quoted.
+news:
+  - month: "2025-09"
+    en: I began my Ph.D. at Westlake University and Zhejiang University.
+    zh: 开始在西湖大学与浙江大学攻读博士学位。
+  - month: "2025-06"
+    en: I received my master’s degree from the University of Chinese Academy of Sciences.
+    zh: 获中国科学院大学硕士学位。
+  - month: "2025-03"
+    en: '<em>Medical Image Analysis</em> accepted our paper on <a href="#-publications">M4</a>.'
+    zh: '我们的 <a href="#-publications">M4</a> 论文被 <em>Medical Image Analysis</em> 接收。'
+  - month: "2024-12"
+    en: I was admitted to the School of Engineering at Westlake University.
+    zh: 获西湖大学工学院录取。
+
+education:
+  - from: "2025-09"
+    degree: Ph.D. in Computer Science and Technology
+    degree_zh: 计算机科学与技术博士在读
+    school: Westlake University & Zhejiang University
+    school_zh: 西湖大学与浙江大学
+    url: https://www.westlake.edu.cn/
+    city: Hangzhou
+    city_zh: 杭州
+  - from: "2022-09"
+    to: "2025-06"
+    degree: M.Eng. in Artificial Intelligence
+    degree_zh: 人工智能硕士
+    school: Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences
+    school_zh: 中国科学院大学杭州高等研究院
+    url: https://www.ucas.edu.cn/
+    city: Hangzhou
+    city_zh: 杭州
+  - from: "2018-09"
+    to: "2022-06"
+    degree: B.Sc. in Information and Computing Science
+    degree_zh: 信息与计算科学学士
+    school: University of Electronic Science and Technology of China
+    school_zh: 电子科技大学
+    url: https://www.uestc.edu.cn/
+    city: Chengdu
+    city_zh: 成都
+
+experience:
+  - from: "2024-11"
+    to: "2025-08"
+    position: Image Algorithm Engineer Intern
+    position_zh: 图像算法工程师实习生
+    company: DiPath
+    city: Hangzhou
+    city_zh: 杭州
+
+honors:
+  - month: "2025-06"
+    en: Outstanding Graduate and Merit Student
+    zh: 优秀毕业生、三好学生
+  - month: "2023-06"
+    en: Outstanding Student Leader and Merit Student
+    zh: 优秀学生干部、三好学生
 ---
 
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-
-<span class='anchor' id='about-me'></span>
-
-I am a Ph.D. candidate in [Computer Science and Technology at the AI and Medical Imaging Laboratory](https://www.yanglinlab.com/), School of Engineering, [Westlake University](https://www.westlake.edu.cn/) (Hangzhou, China), under the supervision of Prof. [Lin Yang](https://scholar.google.com/citations?hl=zh-CN&user=fskm0zEAAAAJ). Before that, I will obtain my B.Eng degree in Electronic Information from Hangzhou Institute for Advanced Study, [University of Chinese Academy of Sciences](https://www.ucas.edu.cn/) (Hangzhou, China) in June 2025.I received my B.Sc. in Mathematics from the School of Mathematical Sciences, [University of Electronic Science and Technology of China](https://www.uestc.edu.cn/) (Chengdu, China) in June 2022. 
-
-My research interest includes medical image analysis, computer vision, and medical multimodal foundation models.
-
-
-# 🔥 News
-- *2024.12*: &nbsp;🎉🎉 I am pleased to announce my successful admission to the College of Engineering at Westlake University.
-- *2025.03*: &nbsp;🎉🎉 One paper was accepted by Medical Image Analysis(IF=10.7).
-
-# 📝 Publications 
-
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">MIA</div><img src='images/M4_framework.png' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-**M4: Multi-Proxy Multi-Gate Mixture of Experts Network for Multiple Instance Learning in Histopathology Image Analysis**
-
-Junyu Li, **Yezhang**(Co-first author), Wen Shu, et al.
-
-[**Paper Project**](https://github.com/Bigyehahaha/M4) 
-- Propose an adapted architecture of Multi-gate Mixture-of-experts with Multi-proxy for Multiple instance learning.
-- Simultaneous prediction of multiple genetic mutations from WSIs. 
-</div>
-</div>
-# 🎖 Honors and Awards
-- *2023.06* Merit Student, UCAS.
-- *2023.06* Outstanding Student Leader, UCAS.
-- *2025.06* Merit Student, UCAS.
-- *2025.06* Outstanding Graduate, UCAS.
-
-# 📖 Educations
-- *2025.09 - now*, Doctor of Computer Science and Technology, Zhejiang University & Westlake University, Hangzhou, China.
-- *2022.09 - 2025.06*, Master of Engineering in Artificial Intelligence, Hangzhou Institute for Advanced Study，University of Chinese Academy of Sciences，Hangzhou, China. 
-- *2018.09 - 2022.06*, Bachelor of Science in Information and Computing Science, University of Electronic Science and Technology of China, Chengdu, China.
-
-# 💬 Invited Talks
-- 
-
-
-# 💻 Internships
-- *2024.11 - 2025.08*, DiPath,  Image Algorithm Engineer，Hangzhou, China.
+<p class="en">My research focuses on computer vision and multimodal foundation models for medical image analysis. My advisor is <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=fskm0zEAAAAJ">Prof. Lin Yang</a> at Westlake University’s <a href="https://www.yanglinlab.com/">AI and Medical Imaging Laboratory</a>.</p>
+<p class="zh" lang="zh-Hans">我在西湖大学工学院<a href="https://www.yanglinlab.com/">人工智能与生物医学影像实验室</a>开展研究，师从<a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=fskm0zEAAAAJ">杨林教授</a>。我的研究方向包括医学图像分析、计算机视觉和医学多模态基础模型。</p>

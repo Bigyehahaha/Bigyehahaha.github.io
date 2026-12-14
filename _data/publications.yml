@@ -1,0 +1,17 @@
+- key: Li2025M4
+  title: "M4: Multi-Proxy Multi-Gate Mixture of Experts Network for Multiple Instance Learning in Histopathology Image Analysis"
+  authors: [Junyu Li, Ye Zhang, Wen Shu, Xiaobing Feng, Yingchun Wang, Pengju Yan, Xiaolin Li, Chulin Sha, Min He]
+  equal_contributors: 2
+  journal: Medical Image Analysis
+  year: 2025
+  volume: 103
+  pages: 103561
+  doi: 10.1016/j.media.2025.103561
+  preprint: https://arxiv.org/pdf/2407.17267
+  code: https://github.com/Bigyehahaha/M4
+  summary: M4 predicts mutations in multiple genes from a single whole-slide histopathology image.
+  summary_zh: M4 从一张全视野病理切片中同时预测多个基因的突变状态。
+  # Source: Bigyehahaha/M4 at 2b0f92e, Overview_of_M4_Workflow.png
+  figure: images/m4-workflow.webp
+  figure_alt: "M4 encodes patches from one slide. A separate gate for each gene weights the shared experts to predict that gene’s mutation status."
+  figure_alt_zh: "M4 提取切片中各图块的特征，再通过每个基因各自的门控网络对共享专家加权，预测该基因的突变状态。"

@@ -1,22 +1,7 @@
-# main links links
 main:
-  - title: "About Me"
-    url: "/#about-me"
-
-  - title: "News"
-    url: "/#-news"
-
-  - title: "Publications"
-    url: "/#-publications"
-
-  - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
-
-  - title: "Educations"
-    url: "/#-educations"
-
-  - title: "Invited Talks"
-    url: "/#-invited-talks"
-
-  - title: "Internships"
-    url: "/#-internships"
+  - { title: "About",        zh: "简介",     url: "#about-me" }
+  - { title: "Publications", zh: "论文",     url: "#-publications" }
+  - { title: "News",         zh: "动态",     url: "#-news" }
+  - { title: "Education",    zh: "教育",     url: "#-educations" }
+  - { title: "Experience",   zh: "经历",     url: "#-internships" }
+  - { title: "Honors",       zh: "荣誉",     url: "#-honors-and-awards" }

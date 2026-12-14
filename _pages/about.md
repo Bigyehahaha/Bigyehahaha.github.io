@@ -10,6 +10,9 @@ redirect_from:
 
 # The first item in each list is shown first. Keep the month values quoted.
 news:
+  - month: "2026-09"
+    en: I successfully defended my dissertation proposal and advanced to Ph.D. candidacy.
+    zh: 通过博士学位论文开题答辩，成为博士候选人。
   - month: "2025-09"
     en: I began my Ph.D. at Westlake University and Zhejiang University.
     zh: 开始在西湖大学与浙江大学攻读博士学位。
@@ -54,8 +57,8 @@ education:
 experience:
   - from: "2024-11"
     to: "2025-08"
-    position: Image Algorithm Engineer Intern
-    position_zh: 图像算法工程师实习生
+    position: Algorithm Engineer
+    position_zh: 算法工程师
     company: DiPath
     city: Hangzhou
     city_zh: 杭州

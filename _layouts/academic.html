@@ -84,9 +84,22 @@
           <ol class="education">
             {% for item in page.education %}
             <li>
-              <p class="period">{% include date-span.html item=item %}</p>
-              <h3><span class="en">{{ item.degree }}</span><span class="zh">{{ item.degree_zh }}</span></h3>
-              <p><a href="{{ item.url }}"><span class="en">{{ item.school | escape }}</span><span class="zh">{{ item.school_zh }}</span></a><span class="place"><span class="en">{{ item.city }}, China</span><span class="zh">{{ item.city_zh }}</span></span></p>
+              <div class="school-logos">
+                {% for school in item.schools %}
+                <img src="{{ school.logo | relative_url }}" alt="" width="160" height="160">
+                {% endfor %}
+              </div>
+              <div>
+                <p class="period">{% include date-span.html item=item %}</p>
+                <h3><span class="en">{{ item.degree }}</span><span class="zh">{{ item.degree_zh }}</span></h3>
+                <p>
+                  {%- for school in item.schools -%}
+                    {%- unless forloop.first -%}<span class="en"> &amp; </span><span class="zh">与</span>{%- endunless -%}
+                    <a href="{{ school.url }}"><span class="en">{{ school.name | escape }}</span><span class="zh">{{ school.name_zh | escape }}</span></a>
+                  {%- endfor -%}
+                  <span class="place"><span class="en">{{ item.city }}, China</span><span class="zh">{{ item.city_zh }}</span></span>
+                </p>
+              </div>
             </li>
             {% endfor %}
           </ol>

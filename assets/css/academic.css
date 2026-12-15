@@ -170,12 +170,13 @@ h2 .zh { font-size: .91em; letter-spacing: .025em; font-weight: 700 }
 .resume h3 + p { color: var(--ha-muted); font-size: 1.035rem; line-height: 1.46; text-wrap: pretty }
 .place { white-space: nowrap; font-size: .94em }
 .place::before { content: "·"; margin: 0 .48rem }
+.education { display: grid; gap: 1.64rem }
+.education h3 + p { text-wrap: balance }
 .education a { color: inherit }
-.education li { position: relative; padding: 0 0 1.64rem 1.65rem }
-.education li::before { content:""; position:absolute; top:.73rem; left: 1px; width: .58rem; height: .58rem; border-radius: 50%; border: 1.6px solid #537394; background: white }
-.education li:first-child::before { background: #1f5679; border-color: #1f5679 }
-.education li:not(:last-child)::after { content:""; position:absolute; inset:1.31rem auto -.73rem .33rem; border-left:1px solid #c7d5df }
-.education li:last-child { padding-bottom: 0 }
+.education li { display: grid; grid-template-columns: 5.75rem minmax(0,1fr); gap: 1rem }
+.school-logos { display: flex; align-items: center; justify-content: center; gap: .5rem; align-self: start; margin-top: .55rem }
+.school-logos img { width: 2.625rem; height: auto }
+.school-logos img:only-child { width: 3.125rem }
 .honors li { grid-template-columns: 4.6rem minmax(0,1fr); gap: 1.1rem; font-size: 1.06rem; line-height: 1.45; padding: 0 }
 .honors p { text-wrap: pretty }
 .honors li + li, .job + .job { margin-top: .92rem }
@@ -297,7 +298,11 @@ figcaption { font-size: 1rem; line-height: 1.46; margin-top: .8rem }
   .resume { grid-template-columns: 1fr; gap: 2.15rem }
   .resume h2, #-news h2 { margin-bottom: 1rem }
   .resume h3 { font-size: 1.13rem }
-  .education li { padding: 0 0 1.35rem 1.35rem }
+  .education { gap: 1.35rem }
+  .education li { grid-template-columns: 2.75rem minmax(0,1fr); gap: .85rem }
+  .school-logos { flex-direction: column; margin-top: .25rem }
+  .school-logos img { width: 2.25rem }
+  .school-logos img:only-child { width: 2.75rem }
   .career { display: block }
   .honors li { gap: .75rem }
   .footer .ha-shell { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; font-size: .93rem }
@@ -363,8 +368,10 @@ figcaption { font-size: 1rem; line-height: 1.46; margin-top: .8rem }
   .news li { padding: 2pt 0; gap: 5pt }
   .resume { grid-template-columns: 1.16fr 1fr; gap: 17pt }
   .career { display: block }
-  .education li { padding: 0 0 9pt }
-  .education li::before, .education li::after { display: none }
+  .education { gap: 9pt }
+  .education li { grid-template-columns: 24pt minmax(0,1fr); gap: 7pt }
+  .school-logos { flex-direction: column; gap: 3pt; margin-top: 1pt }
+  .school-logos img, .school-logos img:only-child { width: 21pt }
   .honors li { gap: 4pt; grid-template-columns: 39pt 1fr }
   .honors li + li { margin-top: 6pt }
   .paper, section, .resume { break-inside: avoid }

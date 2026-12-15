@@ -173,10 +173,10 @@ h2 .zh { font-size: .91em; letter-spacing: .025em; font-weight: 700 }
 .education { display: grid; gap: 1.64rem }
 .education h3 + p { text-wrap: balance }
 .education a { color: inherit }
-.education li { display: grid; grid-template-columns: 5.75rem minmax(0,1fr); gap: 1rem }
-.school-logos { display: flex; align-items: center; justify-content: center; gap: .5rem; align-self: start; margin-top: .55rem }
-.school-logos img { width: 2.625rem; height: auto }
-.school-logos img:only-child { width: 3.125rem }
+.education li { display: grid; grid-template-columns: 7rem minmax(0,1fr); gap: 1rem }
+.school-logos { display: flex; align-items: center; justify-content: center; gap: .5rem; align-self: start; margin-top: .375rem }
+.school-logos img { width: 3.25rem; height: auto }
+.school-logos img:only-child { width: 3.75rem }
 .honors li { grid-template-columns: 4.6rem minmax(0,1fr); gap: 1.1rem; font-size: 1.06rem; line-height: 1.45; padding: 0 }
 .honors p { text-wrap: pretty }
 .honors li + li, .job + .job { margin-top: .92rem }
@@ -299,10 +299,10 @@ figcaption { font-size: 1rem; line-height: 1.46; margin-top: .8rem }
   .resume h2, #-news h2 { margin-bottom: 1rem }
   .resume h3 { font-size: 1.13rem }
   .education { gap: 1.35rem }
-  .education li { grid-template-columns: 2.75rem minmax(0,1fr); gap: .85rem }
-  .school-logos { flex-direction: column; margin-top: .25rem }
-  .school-logos img { width: 2.25rem }
-  .school-logos img:only-child { width: 2.75rem }
+  .education li { grid-template-columns: 3.25rem minmax(0,1fr); gap: .75rem }
+  .school-logos { flex-direction: column; gap: .375rem; margin-top: .125rem }
+  .school-logos img { width: 2.625rem }
+  .school-logos img:only-child { width: 3.25rem }
   .career { display: block }
   .honors li { gap: .75rem }
   .footer .ha-shell { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; font-size: .93rem }
@@ -371,7 +371,7 @@ figcaption { font-size: 1rem; line-height: 1.46; margin-top: .8rem }
   .education { gap: 9pt }
   .education li { grid-template-columns: 24pt minmax(0,1fr); gap: 7pt }
   .school-logos { flex-direction: column; gap: 3pt; margin-top: 1pt }
-  .school-logos img, .school-logos img:only-child { width: 21pt }
+  .school-logos img, .school-logos img:only-child { width: 24pt }
   .honors li { gap: 4pt; grid-template-columns: 39pt 1fr }
   .honors li + li { margin-top: 6pt }
   .paper, section, .resume { break-inside: avoid }
